@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bais Train | Premium Railway Booking</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- UI Overlay -->
+    <div id="app">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◈</span> BAIS TRAIN
+            </div>
+            <nav class="nav">
+                <a href="#" onclick="window.switchView('search-view'); return false;" class="nav-link active" data-target="search-view">Поиск</a>
+                <a href="#" onclick="window.switchView('schedule-view'); window.loadSchedule(); return false;" class="nav-link" data-target="schedule-view">Расписание</a>
+                <a href="#" onclick="window.switchView('tickets-view'); window.loadMyTickets(); return false;" class="nav-link" data-target="tickets-view">Мои билеты</a>
+            </nav>
+        </header>
+
+        <main id="content-container">
+            <!-- Views will be injected here -->
+            <div id="search-view" class="view active-view">
+                <h1 class="hero-title">Путешествуйте с комфортом<br>и эстетикой.</h1>
+                <div class="search-box">
+                    <div class="input-group">
+                        <label>Откуда</label>
+                        <input type="text" placeholder="Город отправления" value="Москва">
+                    </div>
+                    <div class="input-group">
+                        <label>Куда</label>
+                        <input type="text" placeholder="Город прибытия" value="Санкт-Петербург">
+                    </div>
+                    <div class="input-group">
+                        <label>Дата</label>
+                        <input type="date">
+                    </div>
+                    <button id="search-btn" class="primary-btn">Найти поезда</button>
+                </div>
+            </div>
+
+            <div id="schedule-view" class="view hidden">
+                <!-- Content injected by JS -->
+            </div>
+
+            <div id="tickets-view" class="view hidden">
+                <!-- Content injected by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- App Scripts -->
+    <!-- Load background first, then main logic. No modules for file:// support -->
+    <script src="js/background.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
